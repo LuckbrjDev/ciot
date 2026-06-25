@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CIOT Lab</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CIOT Lab</p>
+        <h1>Diagnóstico Operacional de Transporte</h1>
+      </div>
+      <nav aria-label="Navegação principal">
+        <a href="#simulador">Simulador</a>
+        <a href="#exemplos">Exemplos</a>
+        <a href="#piso">Piso Mínimo</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#checklists">Checklists</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+        Modo escuro
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Treinamento, suporte e pré-diagnóstico</p>
+          <h2>Uma ferramenta prática para orientar usuários antes da emissão do CIOT.</h2>
+          <p>
+            Aplique os roteiros dos manuais em uma tela única: identifique participantes,
+            valide RNTRC, analise CIOT, Vale-Pedágio, Piso Mínimo e sinais de operação complexa.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#simulador">Iniciar diagnóstico</a>
+            <a class="ghost-link" href="#exemplos">Ver cenários</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Resumo da ferramenta">
+          <span>1</span>
+          <p>Mapeie contratante, transportador, carga, veículo e motorista.</p>
+          <span>2</span>
+          <p>Valide categoria RNTRC: TAC, ETC, CTC ou dados contraditórios.</p>
+          <span>3</span>
+          <p>Receba orientação para CIOT, Vale-Pedágio, Piso Mínimo e próximos passos.</p>
+        </div>
+      </section>
+
+      <section class="metric-strip" aria-label="Cobertura da base de conhecimento">
+        <article>
+          <strong>360+</strong>
+          <span>perguntas e cenários mapeados</span>
+        </article>
+        <article>
+          <strong>5</strong>
+          <span>frentes de análise operacional</span>
+        </article>
+        <article>
+          <strong>1</strong>
+          <span>fluxo guiado para o suporte</span>
+        </article>
+      </section>
+
+      <section id="simulador" class="section-grid">
+        <div class="section-title">
+          <p class="eyebrow">Simulador guiado</p>
+          <h2>Diagnóstico guiado</h2>
+          <p>
+            Preencha o cenário informado pelo cliente. O retorno é educativo e deve ser confirmado
+            com os documentos e a regulamentação vigente antes de orientar uma operação real.
+          </p>
+        </div>
+
+        <form class="tool" id="ciot-form">
+          <fieldset>
+            <legend>1. Carga e contratação</legend>
+            <label>
+              Quem é o proprietário da carga?
+              <select name="cargoOwner" required>
+                <option value="">Selecione</option>
+                <option value="own">A própria empresa/cliente</option>
+                <option value="thirdParty">Terceiro ou cliente da empresa</option>
+              </select>
+            </label>
+            <label>
+              Existe pagamento de frete para realizar o transporte?
+              <select name="freightPayment" required>
+                <option value="">Selecione</option>
+                <option value="no">Não</option>
+                <option value="yes">Sim</option>
+              </select>
+            </label>
+            <label>
+              Quem pagará o frete?
+              <select name="freightPayer" required>
+                <option value="">Selecione</option>
+                <option value="cargoOwner">Proprietário da carga / embarcador</option>
+                <option value="carrier">Transportadora / subcontratante</option>
+                <option value="thirdParty">Terceiro envolvido na operação</option>
+                <option value="none">Não há frete</option>
+                <option value="unknown">Ainda não sei</option>
+              </select>
+            </label>
+            <label>
+              Quem contratou o transporte?
+              <select name="contractor" required>
+                <option value="">Selecione</option>
+                <option value="cargoOwner">Proprietário da carga / embarcador</option>
+                <option value="carrier">Transportadora já contratada</option>
+                <option value="ownOperation">Não houve contratação de terceiro</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Cadastro do transportador</legend>
+            <label>
+              O cliente/transportador é pessoa física ou jurídica?
+              <select name="personType" required>
+                <option value="">Selecione</option>
+                <option value="individual">Pessoa física</option>
+                <option value="company">Pessoa jurídica</option>
+                <option value="cooperative">Cooperativa</option>
+                <option value="unknown">Ainda não sei</option>
+              </select>
+            </label>
+            <label>
+              Categoria informada no RNTRC
+              <select name="rntrcCategory" required>
+                <option value="">Selecione</option>
+                <option value="tac">TAC</option>
+                <option value="etc">ETC</option>
+                <option value="ctc">CTC</option>
+                <option value="unknown">Cliente não sabe / não consultado</option>
+              </select>
+            </label>
+            <label>
+              Situação do RNTRC
+              <select name="rntrcStatus" required>
+                <option value="">Selecione</option>
+                <option value="active">Ativo/conferido</option>
+                <option value="inactive">Inativo/irregular</option>
+                <option value="unknown">Ainda não consultado</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Veículo e motorista</legend>
+            <label>
+              O caminhão é de quem?
+              <select name="truckOwner" required>
+                <option value="">Selecione</option>
+                <option value="own">Da própria empresa/cliente</option>
+                <option value="thirdParty">De terceiro</option>
+                <option value="rented">Alugado/arrendado</option>
+              </select>
+            </label>
+            <label>
+              Quem conduz o veículo?
+              <select name="driverType" required>
+                <option value="">Selecione</option>
+                <option value="employee">Motorista empregado/CLT</option>
+                <option value="autonomous">Motorista autônomo</option>
+                <option value="cooperative">Cooperado/cooperativa</option>
+              </select>
+            </label>
+            <label>
+              Quem executará a viagem?
+              <select name="executor" required>
+                <option value="">Selecione</option>
+                <option value="ownFleet">A própria empresa com frota/operação própria</option>
+                <option value="tac">TAC / motorista autônomo contratado</option>
+                <option value="etc">ETC / transportadora contratada</option>
+                <option value="ctc">CTC / cooperativa contratada</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Viagem e documentos</legend>
+            <label>
+              A rota possui pedágio?
+              <select name="hasToll" required>
+                <option value="">Selecione</option>
+                <option value="no">Não</option>
+                <option value="yes">Sim</option>
+                <option value="unknown">Ainda não sei</option>
+              </select>
+            </label>
+            <label>
+              A viagem já começou?
+              <select name="tripStarted" required>
+                <option value="">Selecione</option>
+                <option value="no">Não</option>
+                <option value="yes">Sim</option>
+              </select>
+            </label>
+            <label>
+              Houve subcontratação?
+              <select name="subcontracted" required>
+                <option value="">Selecione</option>
+                <option value="no">Não</option>
+                <option value="yes">Sim</option>
+              </select>
+            </label>
+            <label>
+              A operação possui múltiplos participantes, veículos, entregas, trechos ou redespacho?
+              <select name="operationComplexity" required>
+                <option value="">Selecione</option>
+                <option value="simple">Não, operação simples</option>
+                <option value="multiStop">Sim, múltiplas entregas/destinos</option>
+                <option value="multiVehicle">Sim, múltiplos veículos/trechos</option>
+                <option value="logisticsChain">Sim, operador logístico/redespacho/transbordo</option>
+                <option value="unknown">Ainda não sei</option>
+              </select>
+            </label>
+            <label>
+              Existem dados suficientes para preencher contratante, transportador, frete, origem, destino, veículo e carga?
+              <select name="hasRequiredData" required>
+                <option value="">Selecione</option>
+                <option value="yes">Sim, dados conferidos</option>
+                <option value="partial">Parcialmente</option>
+                <option value="no">Não</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset id="piso">
+            <legend>5. Piso Mínimo do Frete</legend>
+            <label>
+              Distância da operação
+              <select name="distanceKnown" required>
+                <option value="">Selecione</option>
+                <option value="known">Informada/conferida</option>
+                <option value="unknown">Ainda não informada</option>
+              </select>
+            </label>
+            <label>
+              Tipo de carga
+              <select name="cargoType" required>
+                <option value="">Selecione</option>
+                <option value="general">Carga geral</option>
+                <option value="bulk">Granel / lotação</option>
+                <option value="fractional">Fracionada / consolidada</option>
+                <option value="special">Especial, perigosa ou operação específica</option>
+                <option value="unknown">Ainda não sei</option>
+              </select>
+            </label>
+            <label>
+              Quantidade de eixos
+              <select name="axlesKnown" required>
+                <option value="">Selecione</option>
+                <option value="known">Informada/conferida</option>
+                <option value="unknown">Ainda não informada</option>
+              </select>
+            </label>
+            <label>
+              Valor do frete
+              <select name="freightValueKnown" required>
+                <option value="">Selecione</option>
+                <option value="known">Informado/conferido</option>
+                <option value="unknown">Ainda não informado</option>
+                <option value="noFreight">Não há frete</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit">Gerar análise</button>
+            <button type="button" class="secondary" id="reset-form">Limpar</button>
+          </div>
+        </form>
+
+        <aside class="result" id="result" aria-live="polite">
+          <p class="eyebrow">Resultado</p>
+          <h3>Preencha o simulador para receber a orientação.</h3>
+          <p>O retorno aparecerá aqui com classificação, CIOT, Vale-Pedágio e próximos passos.</p>
+        </aside>
+      </section>
+
+      <section id="exemplos" class="content-band">
+        <div class="section-title">
+          <p class="eyebrow">Casos práticos</p>
+          <h2>Exemplos rápidos para comparar</h2>
+        </div>
+        <div class="cards" id="scenario-cards"></div>
+      </section>
+
+      <section class="diagnostic-band">
+        <div class="section-title">
+          <p class="eyebrow">Matriz comercial</p>
+          <h2>O que a ferramenta entrega</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span>01</span>
+            <h3>Classificação do transportador</h3>
+            <p>Combina RNTRC, tipo de pessoa, motorista, executor e operação para evitar conclusões erradas.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Obrigação operacional</h3>
+            <p>Indica quando CIOT, Vale-Pedágio e Piso Mínimo devem ser analisados separadamente.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Roteiro de suporte</h3>
+            <p>Mostra perguntas faltantes, dados contraditórios e situações que devem ser escaladas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="duvidas" class="section-grid compact">
+        <div class="section-title">
+          <p class="eyebrow">Base de conhecimento</p>
+          <h2>Perguntas frequentes</h2>
+          <p>Respostas curtas para conduzir o atendimento sem pular a etapa de identificação da operação.</p>
+        </div>
+        <div class="faq" id="faq-list"></div>
+      </section>
+
+      <section id="checklists" class="content-band">
+        <div class="section-title">
+          <p class="eyebrow">Conferência</p>
+          <h2>Checklists operacionais</h2>
+        </div>
+        <div class="checklist-grid">
+          <article>
+            <h3>Antes de contratar</h3>
+            <ul>
+              <li>Identificar o proprietário da carga.</li>
+              <li>Definir quem será o contratante do transporte.</li>
+              <li>Confirmar quem executará a viagem: TAC, ETC, CTC ou frota própria.</li>
+              <li>Verificar se haverá pagamento de frete.</li>
+              <li>Distinguir transporte próprio de transporte remunerado.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Preenchimento do CIOT</h3>
+            <ul>
+              <li>Contratante confirmado.</li>
+              <li>Transportador e categoria RNTRC conferidos.</li>
+              <li>Frete, origem, destino, veículo e dados da carga validados.</li>
+              <li>Motorista identificado conforme a operação.</li>
+              <li>Nenhuma informação presumida.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Piso Mínimo</h3>
+            <ul>
+              <li>Distância identificada.</li>
+              <li>Tipo de carga e eixos confirmados.</li>
+              <li>Valor do frete informado.</li>
+              <li>Tabela vigente da ANTT consultada quando aplicável.</li>
+              <li>Operação completa compreendida antes de concluir.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Antes da saída</h3>
+            <ul>
+              <li>Conferir RNTRC quando aplicável.</li>
+              <li>Validar motorista, veículo, origem, destino e carga.</li>
+              <li>Checar NF-e, CT-e, MDF-e, CIOT e Vale-Pedágio quando aplicáveis.</li>
+              <li>Confirmar se a rota possui praças de pedágio.</li>
+              <li>Registrar ajustes antes do início da viagem.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Encerramento</h3>
+            <ul>
+              <li>Confirmar entrega e ocorrências.</li>
+              <li>Arquivar documentos da operação.</li>
+              <li>Encerrar a operação quando o fluxo exigir.</li>
+              <li>Conferir pendências financeiras.</li>
+              <li>Registrar alterações de veículo ou motorista quando permitidas.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Ferramenta educativa baseada nos manuais operacionais. Não substitui análise jurídica,
+        consulta ao RNTRC ou validação nas normas vigentes da ANTT.
+      </p>
+      <p class="copyright">© 2026 Omega Software. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
